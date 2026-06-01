@@ -1,0 +1,32 @@
+STEERING PAPER NUMBERS — Qwen2.5-3B
+========================================================================
+Alpha = +1.0  |  Layers 1+  |  Bootstrap 95% CI over items
+
+Direction    Position         Real    CI_lo    CI_hi     Shuf     Rand      R-S      R-R  Peak_L
+──────────────────────────────────────────────────────────────────────────────────────────
+subject      subject        4.8269   4.7244   4.9303  -0.0022   0.0065   4.8248   4.8204       1
+subject      distractor     0.1059   0.0927   0.1194  -0.0001   0.0196   0.1058   0.0863      29
+subject      final          1.2847   1.2507   1.3216  -0.0004   0.0191   1.2843   1.2656      34
+
+distractor   subject        4.3685   4.2787   4.4585   0.0024  -0.0023   4.3661   4.3662       1
+distractor   distractor     0.0074  -0.0046   0.0193  -0.0013   0.0056   0.0061   0.0018      29
+distractor   final          0.2481   0.2121   0.2874   0.0086  -0.0054   0.2395   0.2427      29
+
+──────────────────────────────────────────────────────────────────────────────────────────
+Layer 0 (embedding-level, reported separately):
+
+  distractor   distractor   real=-0.0030 [-0.0722, 0.0580]
+  distractor   final        real=-0.1020 [-0.1346, -0.0674]
+  distractor   subject      real=8.0963 [7.9516, 8.2392]
+  subject      distractor   real=-0.0077 [-0.0722, 0.0428]
+  subject      final        real=-0.0808 [-0.1108, -0.0481]
+  subject      subject      real=8.0934 [7.9465, 8.2394]
+
+──────────────────────────────────────────────────────────────────────────────────────────
+Key comparison (subject-number direction, final vs distractor token):
+  final-token real = 1.2847
+  distractor-token real = 0.1059
+  subject-token real = 4.8269
+
+Opposite-sign check (α = +1 vs α = −1 at final token):
+  See alpha_sweep CSV — effect(+α) should ≈ −effect(−α)

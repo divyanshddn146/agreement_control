@@ -1,0 +1,25 @@
+DISTANCE STEERING NUMBERS — Phi-2
+================================================================================
+Subject-number direction | Target: SP | alpha=+1 | layers 1+
+
+Effects by distance:
+
+Distance     Position       Effect      CI_lo      CI_hi       Rand  PeakL
+--------------------------------------------------------------------------------
+short        subject        3.0167     2.8301     3.1986     0.0025      1
+short        final          3.3128     3.2244     3.4045    -0.0143     30
+medium       subject        2.4148     2.3256     2.5103     0.0057      1
+medium       final          5.3786     5.2101     5.5438     0.0160     25
+long         subject        2.2641     2.1911     2.3387     0.0079      1
+long         final          4.0856     3.9877     4.1647    -0.0131     30
+extra_long   subject        1.8083     1.7276     1.8902     0.0100      1
+extra_long   final          2.6778     2.6376     2.7185    -0.0621     30
+
+Subject/final ratios:
+
+Distance        Subject      Final      Ratio            Pattern
+--------------------------------------------------------------------------------
+short            3.0167     3.3128      0.911   final-integrated
+medium           2.4148     5.3786      0.449   final-integrated
+long             2.2641     4.0856      0.554   final-integrated
+extra_long       1.8083     2.6778      0.675   final-integrated

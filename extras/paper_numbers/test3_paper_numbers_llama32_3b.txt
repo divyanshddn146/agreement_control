@@ -1,0 +1,35 @@
+ALL-POSITION STEERING PAPER NUMBERS — Llama-3.2-3B
+======================================================================
+Subject-number direction | alpha=+1.0 | layers 1+
+Target: SP (singular subject + plural distractor)
+
+ Pos  Role          Token            Effect      CI_lo      CI_hi   PeakL
+----------------------------------------------------------------------
+   1  pos_1         subject          0.2343     0.2301     0.2385      19
+   2  subject       of               3.1109     3.0587     3.1602       1
+   3  pos_3         the              2.3815     2.3182     2.4433       1
+   4  pos_4         distractor       0.1169     0.1090     0.1249       6
+   5  distractor    in               0.2811     0.2717     0.2910      20
+   5  pos_5         distractor       0.2324     0.1828     0.2901      19
+   6  distractor    in               0.3038     0.2686     0.3439      19
+   6  pos_6         final            0.1261     0.1206     0.1320      15
+   7  final         ?                3.1466     3.1119     3.1806      27
+   7  pos_7         final            0.1768     0.1488     0.2107      15
+   8  final         ?                3.1653     3.0686     3.2597      27
+
+Key ratios (subject / final):
+  subject=3.1109  final=3.1466  ratio=0.989x
+  Pattern: FINAL-TOKEN INTEGRATION (final>=subj)
+
+Layer 0 (embedding-level, separate):
+  pos1  pos_1         0.2190 [0.2049,0.2343]
+  pos2  subject       7.7720 [7.6609,7.8835]
+  pos3  pos_3         5.1919 [5.0629,5.3280]
+  pos4  pos_4         0.0595 [0.0502,0.0687]
+  pos5  distractor    -0.0350 [-0.0484,-0.0222]
+  pos5  pos_5         0.2182 [0.1708,0.2751]
+  pos6  distractor    0.0156 [-0.0338,0.0608]
+  pos6  pos_6         0.0862 [0.0767,0.0968]
+  pos7  final         0.1309 [0.1116,0.1524]
+  pos7  pos_7         0.1579 [0.1144,0.2079]
+  pos8  final         0.2051 [0.1420,0.2670]

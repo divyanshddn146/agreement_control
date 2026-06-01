@@ -1,0 +1,25 @@
+DISTANCE STEERING NUMBERS — Llama-3.2-3B
+================================================================================
+Subject-number direction | Target: SP | alpha=+1 | layers 1+
+
+Effects by distance:
+
+Distance     Position       Effect      CI_lo      CI_hi       Rand  PeakL
+--------------------------------------------------------------------------------
+short        subject        3.0710     2.9326     3.2065     0.0059      1
+short        final          2.7770     2.7235     2.8307     0.0061     27
+medium       subject        1.8749     1.7666     1.9741     0.0093      1
+medium       final          3.1810     3.0544     3.3005    -0.0282     27
+long         subject        2.0423     1.9624     2.1179     0.0090      1
+long         final          3.2925     3.2019     3.3847     0.0077     27
+extra_long   subject        1.5998     1.5407     1.6585     0.0039      1
+extra_long   final          2.3280     2.2943     2.3605    -0.0001     27
+
+Subject/final ratios:
+
+Distance        Subject      Final      Ratio            Pattern
+--------------------------------------------------------------------------------
+short            3.0710     2.7770      1.106   source-localized
+medium           1.8749     3.1810      0.589   final-integrated
+long             2.0423     3.2925      0.620   final-integrated
+extra_long       1.5998     2.3280      0.687   final-integrated

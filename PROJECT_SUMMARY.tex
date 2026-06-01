@@ -1,0 +1,143 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{caption}
+
+\titleformat{\section}{\normalfont\bfseries\large}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{0.8em}{0.2em}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+
+\title{\vspace{-2.5em}\textbf{How three language models solve the same agreement task in different ways}\vspace{-0.5em}}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+\section*{The question, in one line}
+
+\emph{The manager of the restaurants \_\_\_}, a language model should pick \emph{is} over \emph{are}. But what inside the model actually makes that choice? I compared three small models and found they do it surprisingly differently.
+
+\section*{The setup}
+
+I built a controlled dataset around the template \texttt{The \{subject\} of the \{distractor\} in question \_\_\_}, with four number combinations of subject and distractor: \textbf{SS} (singular subject, singular distractor), \textbf{SP} (singular subject, plural distractor), \textbf{PS} (plural subject, singular distractor), and \textbf{PP} (plural, plural). SP and PS are the attractor conditions: subject and distractor disagree in number. The main verb pair is \texttt{is/are}, scored as $D = \mathrm{logit}(\textit{is}) - \mathrm{logit}(\textit{are})$. 400 base items per verb pair; about 390 survive per-model behavioural filtering. Models: Phi-2, Llama-3.2-3B, Qwen2.5-3B which are all decoder-only, nothing else about them is supposed to be ``similar.''
+
+I then ran four causal interventions and one robustness test: behavioural margins, activation patching, activation steering, all-position steering, and adverbial-distance stress. Patching and steering are run at every layer; the headline numbers in this summary are the mean effect over layers 1+ (excluding the embedding layer), bootstrapped over items. Per-layer curves and peak layers are included in the repo.
+
+\section*{First, do they even agree correctly?}
+
+Yes, near-perfect accuracy on SS / SP / PS / PP but the \emph{margin} between the correct and wrong auxiliary tells a more interesting story:
+
+\begin{center}\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Model & SS & SP & PS & PP & Plural-attr.\ & Singular-attr.\ & Asymmetry \\
+\midrule
+Phi-2         & 6.19 & 1.94 & 5.09 & 6.68 & 4.25 & 1.59 & 2.66 \\
+Llama-3.2-3B  & 5.12 & 2.52 & 3.25 & 5.57 & 2.60 & 2.32 & 0.28 \\
+Qwen2.5-3B    & 6.06 & 2.29 & 4.85 & 6.48 & 3.77 & 1.63 & 2.14 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Phi-2 and Qwen get noticeably more confused when a plural distractor sits next to a singular subject than vice versa. Llama is the odd one out which is symmetric. So even behaviourally, the three models aren't quite doing the same thing.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/fig1_behavioral_margins.png}
+\caption{Behavioural agreement margins across SS, SP, PS, and PP conditions.}
+\end{figure}
+
+\section*{Which token is causally in charge? (patching)}
+
+Patching swaps a hidden state from one prompt into another and asks how much the model's auxiliary preference moves. If I swap in the donor's \emph{subject-token} state, the auxiliary changes a lot. If I swap in the \emph{distractor-token} state, it barely moves. The ratio between those two is the headline number:
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{plural $\to$ singular} & \multicolumn{3}{c}{singular $\to$ plural} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7}
+Model & Subj.\ & Dist.\ & Ratio & Subj.\ & Dist.\ & Ratio \\
+\midrule
+Phi-2         & 4.10 & 0.45 & \textbf{9.07}$\times$  & 1.98 & 1.28 & 1.54$\times$ \\
+Llama-3.2-3B  & 3.73 & 0.56 & \textbf{6.63}$\times$  & 2.21 & 0.84 & 2.63$\times$ \\
+Qwen2.5-3B    & 6.62 & 0.60 & \textbf{11.02}$\times$ & 4.33 & 1.43 & 3.03$\times$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The subject token wins by 6.6$\times$--11$\times$ in the stronger direction. Self-patch is exactly $0$, and noise-patch and crossed-distractor controls stay small relative to the subject patch, so this isn't a generic patching artifact. So far, all three models agree: \emph{the true subject is the main source of the agreement-control signal, much more than the nearby distractor.}
+
+\section*{So where is that signal causally usable? (steering)}
+
+This is where the models start to disagree, and it's the most interesting part. I built a per-layer ``plural minus singular'' direction from the subject-token representations, then injected it back at $\alpha = +1$ at three different positions. If the direction works at a position, the auxiliary logits should shift.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Model & At subject token & At distractor token & At final token \\
+\midrule
+Phi-2         & 2.85 & 0.36 & \textbf{3.22} \\
+Llama-3.2-3B  & 3.11 & 0.28 & \textbf{3.15} \\
+Qwen2.5-3B    & 4.83 & 0.11 & \textbf{1.28} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Look at the final-token column. In Phi-2 and Llama, the direction works just as well at the final token as at the subject token where the signal has been \emph{routed forward}. In Qwen, the same direction is $\sim 3.8\times$ weaker at the final token than at the subject token as the signal mostly \emph{stays where it was made}. Random and shuffled-label baselines are near zero, and the opposite-sign check ($+\alpha$ vs $-\alpha$) passes in all three models.
+
+I call these two regimes \textbf{final-token integrated} (Phi-2, Llama) and \textbf{source-localised} (Qwen). Sweeping the steering across \emph{every} token position reproduces the same picture at finer resolution: Phi-2 and Llama remain strongly steerable at the final token; Qwen shows a much sharper subject-token peak.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/fig9_all_position_comparison.png}
+\caption{All-position steering shows model-specific positional profiles: Phi-2 and Llama remain strongly steerable at the final token, while Qwen has a sharper subject-token peak.}
+\end{figure}
+
+\section*{Does the split survive distance stress?}
+
+If I insert adverbial material between the distractor phrase and the final prediction site and bucket by length, the subject/final effect ratio splits the models even more cleanly:
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Model & Short & Medium & Long & Extra-long \\
+\midrule
+Phi-2         & 0.91 & 0.45 & 0.55 & 0.68 \\
+Llama-3.2-3B  & 1.11 & 0.59 & 0.62 & 0.69 \\
+Qwen2.5-3B    & 2.56 & 1.48 & 1.78 & 1.90 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Phi-2 is already final-dominated at short distance. Llama is slightly source-dominant at short distance, then flips final-dominated once any material is inserted. Qwen stays above 1 across every bucket, meaning the subject-position intervention remains stronger than the final-position intervention. Anchor-robustness checks (varying the final anchor phrase rather than the intervening material) show that the behavioural agreement regime is not specific to the literal phrase ``in question.''
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/fig10_distance_subject_final_ratio.png}
+\caption{Subject/final steering ratio across adverbial distance buckets. Ratios above 1 indicate stronger source-localised control; ratios below 1 indicate stronger final-token integration.}
+\end{figure}
+
+\section*{What I think is going on}
+
+Behaviourally, the three models look the same. Causally, they appear to use two different positional strategies. Phi-2 and Llama-3.2-3B move the number signal forward into the final-token representation, so you can steer or edit the agreement decision by touching the final token. Qwen2.5-3B keeps the number signal close to the subject token, so the final-token representation is a comparatively weak handle.
+
+This matters for any interp work that assumes a single ``where does X live'' answer across models. Activation steering, model editing, and monitoring should be checked for positional-profile compatibility before being treated as architecture-agnostic. It's also a small piece of evidence that ``the same task'' can be implemented by quite different internal circuits even among small decoder-only models.
+
+\section*{What I'd do next}
+
+The next step is to move from token-level causal profiles to a more circuit-level account. I would identify which attention heads or MLP components route the agreement-control signal from the subject token to the final token in Phi-2 and Llama, and test whether Qwen uses a different routing mechanism. I would also extend the dataset beyond the ``X of Y'' attractor construction to relative clauses and more naturalistic agreement settings, while keeping the same causal interventions fixed.
+
+All figures, result tables, and cleaned analysis scripts are included in the repository folders.
+
+\section*{Limitations}
+
+Controlled fill-in-the-blank templates, a single attractor structure, three models in the 3B range. The Phi-2/Llama vs Qwen split is suggestive of architectural or training differences but not a scaling claim. The distance result is a positional-robustness diagnostic, not a proof of any specific positional-encoding mechanism.
+
+\end{document}

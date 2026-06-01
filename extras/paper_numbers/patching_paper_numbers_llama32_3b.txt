@@ -1,0 +1,47 @@
+PATCHING PAPER NUMBERS — Llama-3.2-3B
+================================================================================
+Layers 1+ (main results) [bootstrap 95% CI over items]
+
+Experiment                         Effect      CI_lo      CI_hi      Noise   Real-Noise   Peak_L
+───────────────────────────────────────────────────────────────────────────────────────────────
+
+[subject_patch]
+subj_pl_to_sg                      3.7295     3.6642     3.7923     0.7486       2.9808        1
+subj_sg_to_pl                      2.2061     2.1573     2.2535     1.2307       0.9754        2
+
+[distractor_patch]
+dist_pl_to_sg                      0.5627     0.5428     0.5831     0.3714       0.1914        1
+dist_sg_to_pl                      0.8378     0.8132     0.8617     0.5237       0.3141        2
+
+[crossed_distractor_patch]
+crossed_dist_SP_to_PS              0.3618     0.3416     0.3826     0.3714      -0.0096        1
+crossed_dist_SS_to_PP              0.6697     0.6514     0.6887     0.6788      -0.0091        1
+
+[self_patch]
+self_patch_SP                      0.0000     0.0000     0.0000     0.5237      -0.5237        1
+self_patch_SS                      0.0000     0.0000     0.0000     0.7486      -0.7486        1
+
+[same_number_control]
+same_num_SP_to_PS_dist             0.3618     0.3416     0.3826     0.3714      -0.0096        1
+same_num_SS_to_PP_subj             2.0164     1.9638     2.0664     1.2016       0.8148        2
+
+───────────────────────────────────────────────────────────────────────────────────────────────
+Layer 0 (reported separately — embedding-level replacement)
+
+crossed_dist_SP_to_PS              2.2469 [2.1862, 2.3049]
+crossed_dist_SS_to_PP              2.2891 [2.2272, 2.3507]
+dist_pl_to_sg                      2.2419 [2.1824, 2.2995]
+dist_sg_to_pl                      2.5155 [2.4412, 2.5879]
+same_num_SP_to_PS_dist             2.2469 [2.1862, 2.3049]
+same_num_SS_to_PP_subj             6.4365 [6.2778, 6.5902]
+self_patch_SP                      0.0000 [0.0000, 0.0000]
+self_patch_SS                      0.0000 [0.0000, 0.0000]
+subj_pl_to_sg                      8.1024 [7.9859, 8.2122]
+subj_sg_to_pl                      6.9348 [6.7639, 7.0979]
+
+───────────────────────────────────────────────────────────────────────────────────────────────
+Key comparisons (layers 1+):
+Subject patch vs distractor patch (sg->pl)
+  subj_sg_to_pl: 2.2061 | dist_sg_to_pl: 0.8378 | ratio: 2.63x
+Subject patch vs distractor patch (pl->sg)
+  subj_pl_to_sg: 3.7295 | dist_pl_to_sg: 0.5627 | ratio: 6.63x

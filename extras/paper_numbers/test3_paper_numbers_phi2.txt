@@ -1,0 +1,51 @@
+ALL-POSITION STEERING PAPER NUMBERS — Phi-2
+======================================================================
+Subject-number direction | alpha=+1.0 | layers 1+
+Target: SP (singular subject + plural distractor)
+
+ Pos  Role          Token            Effect      CI_lo      CI_hi   PeakL
+----------------------------------------------------------------------
+   0  pos_0         The              0.1041     0.0969     0.1115      22
+   1  pos_1         eval             0.3352     0.2906     0.3911      22
+   1  subject       subject          2.8237     2.7655     2.8813       1
+   2  pos_2         of               3.0123     2.9380     3.0841       4
+   3  pos_3         the              0.8111     0.7899     0.8319       4
+   3  subject       subject          3.7041     3.5630     3.8476       1
+   4  distractor    distractor       0.3710     0.3549     0.3875      22
+   4  pos_4         of               0.7237     0.4735     0.9964       4
+   5  distractor    distractor       0.2823     0.2448     0.3178      22
+   5  pos_5         in               0.1802     0.1718     0.1895      19
+   6  distractor    distractor       0.2942     0.1935     0.3956      22
+   6  final         final            3.2490     3.1937     3.3080      30
+   6  pos_6         in               0.1562     0.1405     0.1743      19
+   7  distractor    distractor       0.4485     0.4036     0.4934      22
+   7  final         final            2.9053     2.7960     3.0177      30
+   7  pos_7         in               0.1433     0.1306     0.1575      19
+   8  final         final            3.1991     3.0692     3.3629      30
+   8  pos_8         in               0.1238     0.1222     0.1255      19
+   9  final         final            2.9996     2.9473     3.0519      30
+
+Key ratios (subject / final):
+  subject=2.8237  final=3.2490  ratio=0.869x
+  Pattern: FINAL-TOKEN INTEGRATION (final>=subj)
+
+Layer 0 (embedding-level, separate):
+  pos0  pos_0         0.0210 [0.0083,0.0344]
+  pos1  pos_1         0.3123 [0.2349,0.3929]
+  pos1  subject       5.5889 [5.4551,5.7152]
+  pos2  pos_2         1.6268 [1.5147,1.7436]
+  pos3  pos_3         0.6803 [0.6374,0.7248]
+  pos3  subject       6.0538 [5.8345,6.2588]
+  pos4  distractor    -0.0819 [-0.1270,-0.0420]
+  pos4  pos_4         0.1564 [0.0717,0.2512]
+  pos5  distractor    -1.3037 [-2.0100,-0.6351]
+  pos5  pos_5         0.0340 [0.0261,0.0426]
+  pos6  distractor    -0.0744 [-0.2485,0.0449]
+  pos6  final         0.0493 [0.0179,0.0835]
+  pos6  pos_6         0.0296 [0.0150,0.0451]
+  pos7  distractor    -1.8832 [-3.7559,-0.0105]
+  pos7  final         -0.1216 [-0.1704,-0.0744]
+  pos7  pos_7         0.0049 [-0.0202,0.0433]
+  pos8  final         0.0086 [-0.1114,0.1303]
+  pos8  pos_8         -0.0120 [-0.0247,0.0007]
+  pos9  final         -0.1441 [-0.2214,-0.0667]

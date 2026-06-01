@@ -1,0 +1,35 @@
+ALL-POSITION STEERING PAPER NUMBERS — Qwen2.5-3B
+======================================================================
+Subject-number direction | alpha=+1.0 | layers 1+
+Target: SP (singular subject + plural distractor)
+
+ Pos  Role          Token            Effect      CI_lo      CI_hi   PeakL
+----------------------------------------------------------------------
+   0  pos_0         The             -0.0074    -0.0106    -0.0044      30
+   1  subject       subject          4.8266     4.7238     4.9299       1
+   2  pos_2         of               2.8827     2.8074     2.9628       6
+   3  pos_3         the              0.0887     0.0788     0.0998      14
+   4  distractor    distractor       0.1090     0.0958     0.1231      29
+   4  pos_4         coal             0.1617     0.0887     0.2490      29
+   5  distractor    distractor       0.0631     0.0200     0.1045      29
+   5  pos_5         in               0.1007     0.0833     0.1198      25
+   6  final         final            1.2926     1.2583     1.3316      34
+   6  pos_6         in               0.0859     0.0681     0.1050      28
+   7  final         final            1.1795     1.1359     1.2269      34
+
+Key ratios (subject / final):
+  subject=4.8266  final=1.2926  ratio=3.734x
+  Pattern: SOURCE-LOCALIZED (subj>final)
+
+Layer 0 (embedding-level, separate):
+  pos0  pos_0         -0.0012 [-0.0112,0.0089]
+  pos1  subject       8.0917 [7.9457,8.2374]
+  pos2  pos_2         3.1369 [3.0138,3.2711]
+  pos3  pos_3         0.0298 [0.0166,0.0437]
+  pos4  distractor    0.0503 [0.0213,0.0829]
+  pos4  pos_4         0.1456 [0.0502,0.2528]
+  pos5  distractor    -0.7645 [-1.3786,-0.2087]
+  pos5  pos_5         0.0242 [0.0052,0.0436]
+  pos6  final         -0.0798 [-0.1109,-0.0466]
+  pos6  pos_6         0.0592 [0.0139,0.1144]
+  pos7  final         -0.0898 [-0.1462,-0.0368]
